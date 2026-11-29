@@ -80,13 +80,13 @@ Senza `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` il sito funziona lo stesso: le mappe div
 3. In alto premi **Connect**: copia il **Project URL** (`https://xxxx.supabase.co`). Poi **Project Settings → API Keys**: copia la **Publishable key** (`sb_publishable_…`) e la **Secret key** (`sb_secret_…`, segreta: premi l'occhio per vederla). Le vecchie chiavi anon/service_role funzionano ancora fino al 2027.
 4. **Authentication → URL Configuration**: *Site URL* = l'indirizzo del sito (es. `https://litasroma.vercel.app`). In *Redirect URLs* aggiungi `https://TUO-SITO/auth/callback`.
 5. **Authentication → Sign In / Providers → Email**: lascia attivo "Confirm email".
-6. **Authentication → Email Templates**: così i link funzionano anche se aperti da un'app di posta diversa dal browser. Sostituisci il link nei template:
+6. **Authentication → Emails → Templates** (si possono modificare solo dopo aver collegato un SMTP, punto 7): così i link funzionano anche se aperti da un'app di posta diversa dal browser. Finché non lo fai, i template predefiniti funzionano lo stesso. Sostituisci il link nei template:
    - *Confirm signup*: `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/in-attesa`
    - *Magic Link*: `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=magiclink`
    - *Reset Password*: `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery`
 
    Puoi anche tradurre i testi in italiano.
-7. (Consigliato) **Authentication → SMTP**: il mittente di Supabase invia poche email l'ora. Collega lo stesso servizio usato per le notifiche (es. Resend, sezione 4.3).
+7. (**Necessario prima di invitare le socie**) **Authentication → Emails → SMTP Settings**: il mittente di Supabase invia poche email l'ora e solo ai membri del team Supabase. Con Resend: host `smtp.resend.com`, porta `465`, utente `resend`, password = API key. Collega lo stesso servizio usato per le notifiche (es. Resend, sezione 4.3).
 
 ### 4.2 Vercel (il sito)
 1. Crea un account su [vercel.com](https://vercel.com) entrando con GitHub.
