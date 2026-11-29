@@ -23,8 +23,8 @@ Spunta man mano. I dettagli di ogni passo sono nel [README](README.md).
 
 ## Variabili d'ambiente su Vercel (Settings → Environment Variables)
 - [ ] `NEXT_PUBLIC_SUPABASE_URL`
-- [ ] `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- [ ] `SUPABASE_SERVICE_ROLE_KEY` (segreta)
+- [ ] `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- [ ] `SUPABASE_SECRET_KEY` (segreta)
 - [ ] `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`
 - [ ] `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`
 - [ ] `NEXT_PUBLIC_SITE_URL` (es. `https://litasroma.it`, senza barra finale)

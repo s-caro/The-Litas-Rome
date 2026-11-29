@@ -3,6 +3,7 @@
  * logged-out visitors to the login page. (Next.js 16 calls this file "proxy".)
  * Real permission checks happen again on the server for every page and action.
  */
+import { supabaseUrl, publicKey } from '@/lib/supabase/keys';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 
@@ -10,7 +11,7 @@ const PUBLIC = ['/accedi', '/registrati', '/password', '/auth', '/privacy', '/in
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
-  const sb = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+  const sb = createServerClient(supabaseUrl(), publicKey(), {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: list => {

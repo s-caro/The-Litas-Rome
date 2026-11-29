@@ -77,7 +77,7 @@ Senza `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` il sito funziona lo stesso: le mappe div
 ### 4.1 Supabase (database, login, foto)
 1. Crea un account su [supabase.com](https://supabase.com), poi **New project**. Regione: **Central EU (Frankfurt)**. Salva la password del database in un posto sicuro.
 2. **SQL Editor → New query**: incolla tutto il contenuto di `supabase/migrations/0001_init.sql` e premi **Run**. Crea tabelle, permessi, regole delle iscrizioni e lo spazio per le foto.
-3. **Project Settings → API**: copia **Project URL**, **anon public key** e **service_role key** (quest'ultima è segreta).
+3. In alto premi **Connect**: copia il **Project URL** (`https://xxxx.supabase.co`). Poi **Project Settings → API Keys**: copia la **Publishable key** (`sb_publishable_…`) e la **Secret key** (`sb_secret_…`, segreta: premi l'occhio per vederla). Le vecchie chiavi anon/service_role funzionano ancora fino al 2027.
 4. **Authentication → URL Configuration**: *Site URL* = l'indirizzo del sito (es. `https://litasroma.vercel.app`). In *Redirect URLs* aggiungi `https://TUO-SITO/auth/callback`.
 5. **Authentication → Sign In / Providers → Email**: lascia attivo "Confirm email".
 6. **Authentication → Email Templates**: così i link funzionano anche se aperti da un'app di posta diversa dal browser. Sostituisci il link nei template:
@@ -96,8 +96,8 @@ Senza `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` il sito funziona lo stesso: le mappe div
    | Nome | Valore |
    |---|---|
    | `NEXT_PUBLIC_SUPABASE_URL` | Project URL di Supabase |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon public key |
-   | `SUPABASE_SERVICE_ROLE_KEY` | service_role key (**segreta**) |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_…`) |
+   | `SUPABASE_SECRET_KEY` | Secret key (`sb_secret_…`, **segreta**) |
    | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | chiave Google (sezione 5) |
    | `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` | Map ID (sezione 5) |
    | `NEXT_PUBLIC_SITE_URL` | `https://TUO-SITO` (senza barra finale) |
