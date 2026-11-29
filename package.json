@@ -1,0 +1,45 @@
+{
+  "name": "litas-rome",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sito di Litas Rome: eventi, giri in moto, iscrizioni e foto.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "create-founder": "tsx scripts/create-founder.ts",
+    "seed": "tsx scripts/seed.ts",
+    "seed:remove": "tsx scripts/seed.ts --remove",
+    "backup": "tsx scripts/backup.ts",
+    "archivio": "tsx scripts/archivio.ts",
+    "archivio:remove": "tsx scripts/archivio.ts --remove"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/google.maps": "^3.67.0",
+    "@types/node": "^22",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19",
+    "dotenv": "^16",
+    "supabase": "^2.122.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
