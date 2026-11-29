@@ -4,7 +4,8 @@
  */
 export const t = {
   site: {
-    tagline: 'Ride safe, ride together 🤘',
+    tagline: 'Una community di donne forti che condividono l’amore per le moto e l’avventura.',
+    motto: 'Ride safe, ride together 🤘', since: 'dal {year}', instagram: 'Seguici su Instagram',
     description: 'Il sito di Litas Rome: calendario, giri in moto, aperilitas, iscrizioni e foto.',
     banner: 'Roma',
   },

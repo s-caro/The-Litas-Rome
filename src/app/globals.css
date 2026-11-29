@@ -299,3 +299,18 @@ table.list th,table.list td{text-align:left;padding:8px 6px;border-bottom:1px so
   .bar{position:sticky}
 }
 @media print{.topbar,.tabbar,.desktop-nav,.bar,.noprint{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #ccc}.app{max-width:none;padding:0}}
+
+/* Instagram look: photo-led hero with film grain, warm grade and black-and-white option */
+.hero[data-photo]{min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px}
+.hero-photo{position:absolute;inset:0;background:url(/brand/hero.jpg) center/cover;filter:saturate(.9) contrast(1.05)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.15) 0%,rgba(18,17,16,.35) 45%,rgba(18,17,16,.92) 100%)}
+.hero[data-photo] .deco{display:none}
+.hero[data-photo] .hero-logo{width:110px}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero>*:not(.deco):not(.hero-photo){z-index:2}
+.hero .since{position:relative;font:700 13px/1 var(--body);letter-spacing:.32em;text-transform:uppercase;opacity:.75;margin:8px 0 0}
+.hero .tagline{max-width:30ch;margin-inline:auto;text-wrap:balance}
+.hero .motto{position:relative;font:800 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#F2B45A;margin:10px 0 0}
+.authhero .tagline{font-size:14px;opacity:.85;max-width:30ch;margin:8px auto 0;text-wrap:balance}
+.authhero .ig{display:inline-block;margin-top:10px;color:#F2B45A;font-weight:700;font-size:14px}
+.gallery img,.cover img{filter:saturate(.92) contrast(1.04)}

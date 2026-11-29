@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   width: 'device-width', initialScale: 1, viewportFit: 'cover',
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#F3EEE6' }, { media: '(prefers-color-scheme: dark)', color: '#121110' }],
+  themeColor: site.defaultTheme === 'dark' ? '#121110' : [{ media: '(prefers-color-scheme: light)', color: '#F3EEE6' }, { media: '(prefers-color-scheme: dark)', color: '#121110' }],
 };
 
 // applies the saved theme before the first paint (no flash)
@@ -27,7 +27,7 @@ const themeScript = `try{var t=localStorage.getItem('theme');if(t)document.docum
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="it" className={`${display.variable} ${body.variable}`} data-theme={site.defaultTheme === 'dark' ? 'dark' : undefined} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>{children}<SwRegister /></body>
     </html>

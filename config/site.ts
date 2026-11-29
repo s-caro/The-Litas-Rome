@@ -10,6 +10,12 @@ export const site = {
   /** IANA time zone used for every date shown and for grouping by year. */
   timeZone: 'Europe/Rome',
   locale: 'it-IT',
+  /** Year the Rome chapter started (shown in the hero). */
+  foundedYear: 2016,
+  /** Theme when a member has not chosen one: 'dark' (like the Instagram profile) or 'system'. */
+  defaultTheme: 'dark' as 'dark' | 'system',
+  /** Public links shown on the site. Leave '' to hide. */
+  social: { instagram: 'https://www.instagram.com/thelitas_rome/' },
 
   /** Brand files: put the official logo in public/brand/ (see README). */
   brand: {
