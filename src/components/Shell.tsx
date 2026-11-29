@@ -9,7 +9,7 @@ export function Shell({ profile, children }: { profile: Profile; children: React
   return (
     <div className="app">
       <header className="topbar">
-        <Link href="/" className="row" style={{ textDecoration: 'none', gap: 10 }} aria-label={site.name}>
+        <Link href="/" className="row" style={{ textDecoration: 'none', gap: 10 }}>
           <div className="lg" style={{ width: 30, height: 44 }} role="img" aria-label={site.brand.logoAlt} />
           <div className="brand">{site.name}<small>Ciao, {profile.nickname || profile.full_name.split(' ')[0] || 'Litas'}</small></div>
         </Link>

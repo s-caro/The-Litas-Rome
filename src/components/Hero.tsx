@@ -1,10 +1,15 @@
 /** Homepage hero: official logo on black, original tattoo-flash roses and a "ROMA" banner. */
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { t } from '@messages/it';
 import { site } from '../../config/site';
 
+// optional photo behind the logo: drop public/brand/hero.jpg
+const hasPhoto = existsSync(path.join(process.cwd(), 'public/brand/hero.jpg'));
+
 export function Hero() {
   return (
-    <section className="hero" aria-label={site.name}>
+    <section className="hero" aria-label={site.name} style={hasPhoto ? { backgroundImage: 'linear-gradient(rgba(23,20,18,.55),rgba(23,20,18,.85)),url(/brand/hero.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>
       <svg className="deco" viewBox="0 0 390 330" aria-hidden preserveAspectRatio="xMidYMid slice">
         <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#F3EEE6" opacity=".09" /></pattern></defs>
         <rect width="390" height="330" fill="url(#dots)" />

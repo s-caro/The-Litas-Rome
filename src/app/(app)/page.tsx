@@ -31,7 +31,7 @@ export default async function Home() {
     <>
       <Hero />
       <section className="band" aria-label={t.home.nextEvent}>
-        <NextEventBox ev={next} signedUp={!!mine} shareUrl={next ? `${base}/eventi/${next.id}` : base} />
+        <NextEventBox serverNow={now.getTime()} ev={next} signedUp={!!mine} shareUrl={next ? `${base}/eventi/${next.id}` : base} />
       </section>
       <section className="band" style={{ paddingTop: 4 }}>
         <Calendar events={events} initial={initial} />

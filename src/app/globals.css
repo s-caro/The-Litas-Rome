@@ -254,7 +254,7 @@ main{display:block}
 .tag{display:inline-flex;align-items:center;gap:4px;font:600 12px/1 var(--body);padding:5px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
 .tag .ico{width:14px;height:14px}
 .tag.red{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
-.tag.ex{background:color-mix(in srgb,var(--lunch) 18%,transparent);color:var(--lunch)}
+.tag.ex{background:color-mix(in srgb,var(--lunch) 18%,transparent);color:light-dark(#8A3A0C,#F8B488)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .gallery button{padding:0;border:0;background:var(--surface2);aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:zoom-in}

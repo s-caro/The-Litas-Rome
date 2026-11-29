@@ -13,15 +13,16 @@ import { t, fmt } from '@messages/it';
 import { site } from '../../config/site';
 import type { CalEvent } from '@/lib/data';
 
-export function NextEventBox({ ev, signedUp, shareUrl }: { ev: CalEvent | null; signedUp: boolean; shareUrl: string }) {
-  const [now, setNow] = useState<Date | null>(null);
+export function NextEventBox({ ev, signedUp, shareUrl, serverNow }: { ev: CalEvent | null; signedUp: boolean; shareUrl: string; serverNow: number }) {
+  // start from the server time so the right box is in the first HTML (fast, no layout jump)
+  const [now, setNow] = useState<Date>(() => new Date(serverNow));
   useEffect(() => { setNow(new Date()); const i = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(i); }, []);
   if (!ev) return <div className="card pad">{t.home.noEvents}</div>;
   const start = new Date(ev.starts_at);
   const where = ev.type === 'ride' ? ev.meeting_point : ev.place?.name ?? '';
   const href = `/eventi/${ev.id}`;
 
-  if (now && showCountdown(start, now, site.countdownDays)) {
+  if (showCountdown(start, now, site.countdownDays)) {
     const r = remaining(start, now);
     const units = [[r.days, t.home.units.days], [r.hours, t.home.units.hours], [r.minutes, t.home.units.minutes], [r.seconds, t.home.units.seconds]] as const;
     const wa = `https://wa.me/?text=${encodeURIComponent(fmt(t.event.shareText, { title: ev.title, date: fmtDate(start), url: shareUrl }))}`;
@@ -31,7 +32,7 @@ export function NextEventBox({ ev, signedUp, shareUrl }: { ev: CalEvent | null; 
         <h2 id="nextTitle">{ev.title}</h2>
         <div className="where"><Icon name="pin" /> {where} · {fmt(t.home.meetAt, { time: fmtTime(start) })}</div>
         <div className="digits" role="timer" aria-live="off">
-          {units.map(([n, u]) => <div className="digit" key={u}><b key={String(n)} className="tick">{String(n).padStart(2, '0')}</b><span>{u}</span></div>)}
+          {units.map(([n, u]) => <div className="digit" key={u}><b key={String(n)} className="tick" suppressHydrationWarning>{String(n).padStart(2, '0')}</b><span>{u}</span></div>)}
         </div>
         <div className="row" style={{ display: 'grid', gridTemplateColumns: '1fr auto' }}>
           <Link className="btn btn-block" href={href}>{signedUp ? t.home.signedUp : t.home.signUp}</Link>
