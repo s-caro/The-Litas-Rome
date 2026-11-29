@@ -1,16 +1,21 @@
 import type { NextConfig } from 'next';
 
-const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).host : '';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
+const supabaseHost = supabaseUrl?.host ?? '';
+const supabaseOrigin = supabaseUrl?.origin ?? '';
+const isDev = process.env.NODE_ENV === 'development';
 
 /** Security headers. Google Maps needs its own script/img/connect hosts. */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://maps.gstatic.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://maps.googleapis.com https://maps.gstatic.com`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  `img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.ggpht.com ${supabaseHost ? 'https://' + supabaseHost : ''}`,
-  `connect-src 'self' https://*.googleapis.com https://*.google.com https://*.gstatic.com https://api.open-meteo.com ${supabaseHost ? `https://${supabaseHost} wss://${supabaseHost}` : ''}`,
+  `img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.ggpht.com ${supabaseOrigin}`,
+  `connect-src 'self' https://*.googleapis.com https://*.google.com https://*.gstatic.com https://api.open-meteo.com ${supabaseOrigin} ${supabaseOrigin.replace(/^http/, 'ws')}`,
   "worker-src 'self' blob:",
+  "frame-src 'none'",
+  "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -19,7 +24,7 @@ const csp = [
 const config: NextConfig = {
   poweredByHeader: false,
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
-  images: { remotePatterns: supabaseHost ? [{ protocol: 'https', hostname: supabaseHost }] : [] },
+  
   async headers() {
     return [{
       source: '/(.*)',

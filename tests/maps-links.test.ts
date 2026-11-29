@@ -38,7 +38,7 @@ describe('formato URL ufficiale', () => {
     expect(q.get('avoid')).toBe('highways');
   });
   it('usa i place id solo se presenti per tutti i punti', () => {
-    const pts = [stop(0, 'start'), stop(1, 'lunch'), stop(2, 'finish')].map((s, i) => ({ ...s, placeId: 'P' + i }));
+    const pts: Stop[] = [stop(0, 'start'), stop(1, 'lunch'), stop(2, 'finish')].map((s, i) => ({ ...s, placeId: 'P' + i }));
     const q = parse(directionsUrl(pts));
     expect(q.get('origin_place_id')).toBe('P0');
     expect(q.get('waypoint_place_ids')).toBe('P1');
