@@ -7,3 +7,7 @@ out
 next-env.d.ts
 backups/
 .vercel
+
+# real archive data (names of members): never commit, the repo is public
+data/*.json
+!data/archivio.esempio.json

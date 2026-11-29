@@ -13,7 +13,9 @@
     "create-founder": "tsx scripts/create-founder.ts",
     "seed": "tsx scripts/seed.ts",
     "seed:remove": "tsx scripts/seed.ts --remove",
-    "backup": "tsx scripts/backup.ts"
+    "backup": "tsx scripts/backup.ts",
+    "archivio": "tsx scripts/archivio.ts",
+    "archivio:remove": "tsx scripts/archivio.ts --remove"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

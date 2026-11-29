@@ -1,0 +1,35 @@
+{
+  "_info": "Modello: copialo in data/archivio-AAAA.json (ignorato da Git) e sostituisci con gli eventi veri. 'key' identifica la persona; 'id' di ogni evento è un UUID fisso (serve per aggiornare o togliere l'evento).",
+  "people": [
+    { "key": "anna", "name": "Anna", "emoji": "🌹" },
+    { "key": "bianca", "name": "Bianca" }
+  ],
+  "events": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "type": "ride",
+      "title": "Giro di esempio ai Castelli",
+      "starts_at": "2026-03-15T09:30:00+01:00",
+      "description": "Si parte benzinate! ⛽",
+      "meeting_point": "Piramide",
+      "difficulty": "tranquilla",
+      "avoid_highways": true,
+      "stops": [
+        { "kind": "start", "name": "Piazzale Ostiense", "lat": 41.8763, "lng": 12.481, "time": "09:30", "note": "Colazione 🥐☕" },
+        { "kind": "lunch", "name": "Ariccia", "lat": 41.72, "lng": 12.672, "time": "13:00" }
+      ],
+      "signups": [
+        { "who": "anna", "lunch": true, "guest": "Ospite di Anna", "guest_lunch": true },
+        { "who": "bianca", "lunch": true, "notes": "Solo pranzo" }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "type": "aperilitas",
+      "title": "Aperilitas di esempio",
+      "starts_at": "2026-03-20T19:00:00+01:00",
+      "place": { "name": "Un bar a Trastevere", "address": "Roma", "lat": 41.8894, "lng": 12.4699 },
+      "signups": [ { "who": "anna" } ]
+    }
+  ]
+}

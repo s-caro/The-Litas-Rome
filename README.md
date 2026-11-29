@@ -178,6 +178,20 @@ npm run seed:remove   # cancella tutto ciò che è di esempio (account, eventi, 
 
 Gli eventi di esempio sono marcati con l'etichetta arancione **Esempio**.
 
+### Archivio reale (eventi passati)
+
+Gli eventi veri già fatti (per esempio dai messaggi del gruppo WhatsApp) si caricano da un file JSON:
+
+```bash
+npm run archivio -- data/archivio-2026.json          # crea o aggiorna gli eventi (si può rilanciare)
+npm run archivio:remove -- data/archivio-2026.json   # li toglie
+```
+
+- Il formato è in `data/archivio.esempio.json`. Ogni evento ha un `id` fisso: rilanciare l'import sostituisce quegli eventi, senza duplicati.
+- **I file `data/*.json` non vanno su GitHub** (sono in `.gitignore`): contengono i nomi delle socie e il repository è pubblico.
+- Per ogni persona nel file viene creato un account segnaposto `nome@storico.litas`: non può accedere, non riceve email e non ha il consenso foto. Serve solo a mostrare chi c'era.
+- Le distanze sono stimate. Con la chiave Google Maps, apri il giro in Admin e salvalo per calcolare il percorso vero.
+
 ## 10. Backup
 
 - **Automatico**: Supabase Free non fa backup scaricabili. Il piano Pro li fa ogni giorno.

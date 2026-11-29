@@ -1,3 +1,4 @@
+import { initial } from '@/lib/names';
 import Link from 'next/link';
 import { requireMember } from '@/lib/auth';
 import { signOne } from '@/lib/data';
@@ -17,7 +18,7 @@ export default async function ProfilePage() {
       <h1>{t.profile.title}</h1>
       <ActionForm action={updateProfile} submit={t.common.save} className="card pad">
         <div className="row" style={{ marginBottom: 14 }}>
-          <span className="avatar" style={{ width: 72, height: 72, fontSize: 30 }}>{avatar ? <img src={avatar} alt="" /> : (p.nickname || p.full_name || '?')[0]}</span>
+          <span className="avatar" style={{ width: 72, height: 72, fontSize: 30 }}>{avatar ? <img src={avatar} alt="" /> : initial(p.nickname, p.full_name)}</span>
           <label className="f" style={{ flex: 1, margin: 0 }}><span>{t.profile.photo}</span><input type="file" name="avatar" accept="image/*" /></label>
         </div>
         <label className="f"><span>{t.auth.fullName}</span><input name="full_name" defaultValue={p.full_name} required maxLength={80} autoComplete="name" /></label>

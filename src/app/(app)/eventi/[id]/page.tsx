@@ -1,3 +1,4 @@
+import { initial } from '@/lib/names';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireMember } from '@/lib/auth';
@@ -123,7 +124,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           <ul className="list-plain" style={{ marginTop: 8 }}>
             {confirmed.map(p => (
               <li key={p.id} className="person">
-                <span className="avatar" aria-hidden>{(p.nickname || p.full_name || '?')[0]}</span>
+                <span className="avatar" aria-hidden>{initial(p.nickname, p.full_name)}</span>
                 <div style={{ flex: 1 }}><b>{p.nickname || p.full_name}</b>{p.bike_model && <div className="small muted">{p.bike_model}</div>}
                   {p.guest_name && <div className="small muted">+1 {p.guest_name}</div>}</div>
                 {isRide && (p.lunch || p.guest_lunch) && <span className="tag s-lunch" style={{ color: 'var(--lunch)' }}><Icon name="lunch" />{(p.lunch ? 1 : 0) + (p.guest_name && p.guest_lunch ? 1 : 0)}</span>}

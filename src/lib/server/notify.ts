@@ -29,6 +29,7 @@ export async function notifyUsers(kind: Kind, userIds: string[] | 'all-active', 
     const base = process.env.NEXT_PUBLIC_SITE_URL ?? '';
     const tpl = t.email[kind];
     for (const p of data ?? []) {
+      if (/@(esempio|storico)\.litas$/i.test(p.email)) continue; // example and archive placeholder accounts have no real inbox
       if (!p.email_notifications && kind !== 'promoted' && kind !== 'approved') continue; // waitlist news always sent
       const vars = { name: p.nickname || p.full_name || 'Litas', title: event?.title ?? '', date: event ? `${fmtDate(event.starts_at)} ${fmtTime(event.starts_at)}` : '', url: event ? `${base}/eventi/${event.id}` : base };
       await sendEmail(p.email, fmt(tpl.subject, vars), fmt(tpl.body, vars));

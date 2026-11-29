@@ -4,7 +4,7 @@
  */
 export const t = {
   site: {
-    tagline: 'Giri, aperitivi e strade di Roma, insieme.',
+    tagline: 'Ride safe, ride together 🤘',
     description: 'Il sito di Litas Rome: calendario, giri in moto, aperilitas, iscrizioni e foto.',
     banner: 'Roma',
   },
@@ -27,7 +27,7 @@ export const t = {
     people: '{n} iscritte', seats: '{n}/{max} posti', noSeatsLimit: 'Posti illimitati',
   },
   auth: {
-    loginTitle: 'Bentornata', loginIntro: 'Accedi con la tua email.', email: 'Email', password: 'Password',
+    loginTitle: 'Bentornata, Litas!', loginIntro: 'Accedi con la tua email.', email: 'Email', password: 'Password',
     login: 'Accedi', magicLink: 'Mandami un link per accedere', magicSent: 'Controlla la posta: ti abbiamo mandato un link per accedere.',
     forgot: 'Password dimenticata?', noAccount: 'Non hai un account?', register: 'Registrati',
     registerTitle: 'Entra in Litas Rome', registerIntro: 'Il gruppo è privato: serve un codice invito di una fondatrice. Senza codice puoi chiedere di entrare e una fondatrice approverà.',
@@ -38,7 +38,7 @@ export const t = {
     resetTitle: 'Nuova password', resetIntro: 'Inserisci la tua email: ti mandiamo un link per scegliere una nuova password.',
     sendReset: 'Mandami il link', resetSent: 'Se l’email è registrata, riceverai un link entro pochi minuti.',
     newPassword: 'Nuova password (almeno 10 caratteri)', setPassword: 'Imposta password', passwordSet: 'Password aggiornata.',
-    pendingTitle: 'Quasi fatto!', pendingText: 'Il tuo account è in attesa di approvazione da parte di una fondatrice. Riceverai una email quando sarà attivo.',
+    pendingTitle: 'Quasi fatto! 🏍', pendingText: 'Il tuo account è in attesa di approvazione da parte di una fondatrice. Riceverai una email quando sarà attivo.',
     disabledText: 'Il tuo account è disattivato. Scrivi a una fondatrice se pensi sia un errore.',
     errors: {
       invalid: 'Email o password non corretti.', rateLimited: 'Troppi tentativi. Riprova tra qualche minuto.',
@@ -49,14 +49,14 @@ export const t = {
   home: {
     countdownKicker: '{type} · {date}', meetAt: 'ritrovo {time}', signUp: 'Iscriviti', signedUp: 'Sei iscritta',
     units: { days: 'giorni', hours: 'ore', minutes: 'minuti', seconds: 'secondi' },
-    nextEvent: 'Prossimo evento', noEvents: 'Nessun evento in programma. Le fondatrici stanno preparando il prossimo giro!',
+    nextEvent: 'Prossimo evento', noEvents: 'Nessun evento in programma: le fondatrici stanno preparando il prossimo giro. Tenete il casco pronto! 🏍',
     upcoming: 'In arrivo', archiveLink: 'Archivio {year} →', calendar: 'Calendario {year}', month: 'Mese', year: 'Anno',
     prevMonth: 'Mese precedente', nextMonth: 'Mese successivo', openMonth: 'Apri {month}',
   },
   event: {
     when: 'Quando', where: 'Dove', meeting: 'Ritrovo', openInMaps: 'Apri in Maps', description: 'Descrizione',
     deadline: 'Iscrizioni entro {date}', deadlinePassed: 'Iscrizioni chiuse', full: 'Posti esauriti: puoi metterti in lista d’attesa',
-    participants: 'Chi viene', waitlist: 'Lista d’attesa', guestOf: 'ospite di {name}', nobodyYet: 'Ancora nessuna iscritta. Sii la prima!',
+    participants: 'Chi viene', waitlist: 'Lista d’attesa', guestOf: 'ospite di {name}', nobodyYet: 'Ancora nessuna iscritta. Daje, sii la prima!',
     stops: 'Le tappe', route: 'Percorso', distance: 'Distanza', driveTime: 'Guida', pace: 'Andatura', avoidHighways: 'senza autostrade',
     mapsParts: 'Google Maps sul telefono accetta al massimo {max} tappe intermedie per link: il giro è diviso in {n} parti consecutive. Apri la Parte 1, e quando arrivi alla sua ultima tappa apri la Parte 2.',
     mapsOne: 'Apri il percorso completo in Google Maps',
@@ -64,7 +64,7 @@ export const t = {
     addToCalendar: 'Aggiungi al calendario', shareWhatsApp: 'Condividi su WhatsApp', gpx: 'Scarica GPX', copyStops: 'Copia lista tappe', print: 'Stampa',
     copied: 'Copiato!', weather: 'Meteo previsto', weatherNA: 'Le previsioni arrivano 2 settimane prima.',
     cancelledBanner: 'Questo evento è stato annullato.',
-    completedTitle: 'Grazie a tutte!', completedText: 'Giro concluso. Hai fatto delle foto? Caricale qui sotto, così le vediamo tutte.',
+    completedTitle: 'Grazie a tutte! 🖤', completedText: 'Che giornata! Hai fatto delle foto? Caricale qui sotto, così le vediamo tutte. 📸',
     photos: 'Foto', noPhotos: 'Ancora nessuna foto.', uploadPhotos: 'Carica foto',
     shareText: '{title} – {date}. Iscriviti qui: {url}',
   },
@@ -72,8 +72,8 @@ export const t = {
     title: 'La tua iscrizione', me: 'Vengo io', plusOne: 'Porto un’ospite (+1)', guestName: 'Nome dell’ospite',
     lunch: 'Resto a pranzo', guestLunch: 'Anche l’ospite resta a pranzo', notes: 'Note (es. intolleranze)',
     submit: 'Conferma iscrizione', update: 'Aggiorna iscrizione', cancel: 'Cancella iscrizione',
-    confirmed: 'Iscrizione confermata!', waitlisted: 'Sei in lista d’attesa: ti avvisiamo se si libera un posto.',
-    cancelled: 'Iscrizione cancellata.', youAreIn: 'Ci sei! ', youWait: 'Sei in lista d’attesa (posizione {n}).',
+    confirmed: 'Ci sei! Daje 🤘', waitlisted: 'Sei in lista d’attesa: se si libera un posto ti avvisiamo subito.',
+    cancelled: 'Iscrizione cancellata.', youAreIn: 'Ci sei! 🤘 ', youWait: 'Sei in lista d’attesa (posizione {n}).',
     errors: {
       deadline_passed: 'Le iscrizioni sono chiuse.', event_closed: 'Questo evento non accetta iscrizioni.',
       no_room_for_guest: 'Non c’è posto per l’ospite. La tua iscrizione resta confermata.', not_allowed: 'Non hai i permessi per questa azione.',
@@ -128,11 +128,11 @@ export const t = {
   },
   privacy: { title: 'Informativa privacy' },
   email: {
-    newEvent: { subject: 'Nuovo evento: {title}', body: 'Ciao {name},\n\nc’è un nuovo evento su Litas Rome: {title}, {date}.\n\nIscriviti qui: {url}\n\nA presto!' },
-    promoted: { subject: 'Si è liberato un posto: {title}', body: 'Ciao {name},\n\nsi è liberato un posto e ora sei confermata per {title} ({date}).\n\nDettagli: {url}\n\nSe non puoi più venire, cancella l’iscrizione così passa la prossima.' },
+    newEvent: { subject: 'Nuovo evento: {title}', body: 'Ciao {name},\n\nragazze, si esce! 🖤 Nuovo evento su Litas Rome: {title}, {date}.\n\nDate adesione qui, che bisogna organizzarsi: {url}\n\nRide safe, ride together 🤘' },
+    promoted: { subject: 'Si è liberato un posto: {title}', body: 'Ciao {name},\n\nbuone notizie! Si è liberato un posto e ora sei confermata per {title} ({date}).\n\nDettagli: {url}\n\nSe non puoi più venire, cancella l’iscrizione così passa la prossima.' },
     cancelled: { subject: 'Evento annullato: {title}', body: 'Ciao {name},\n\n{title} del {date} è stato annullato.\n\n{url}' },
-    reminder: { subject: 'Domani: {title}', body: 'Ciao {name},\n\nti ricordiamo {title}, {date}.\n\nDettagli e percorso: {url}' },
-    approved: { subject: 'Benvenuta in Litas Rome!', body: 'Ciao {name},\n\nil tuo account è stato approvato. Accedi qui: {url}' },
+    reminder: { subject: 'Domani: {title}', body: 'Ciao {name},\n\ndomani c’è {title}, {date}.\n\nPieno fatto, casco pronto e tanta voglia di stare insieme! 💨\nDettagli e percorso: {url}\n\nRide safe, ride together 🤘' },
+    approved: { subject: 'Benvenuta in Litas Rome! 🖤', body: 'Ciao {name},\n\nbenvenuta tra le Litas! Il tuo account è attivo, accedi qui: {url}\n\nCi vediamo al prossimo giro 🏍' },
     footer: '\n\n—\nLitas Rome. Puoi disattivare queste email dal tuo profilo.',
   },
 } as const;

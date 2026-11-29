@@ -1,3 +1,4 @@
+import { initial } from '@/lib/names';
 import { requireFounder } from '@/lib/auth';
 import { supabaseServer } from '@/lib/supabase/server';
 import { MemberButtons, InviteBox } from '@/components/AdminMembers';
@@ -20,7 +21,7 @@ export default async function Members() {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? '';
   const Row = ({ p }: { p: Profile }) => (
     <li className="person" style={{ alignItems: 'flex-start' }}>
-      <span className="avatar" aria-hidden>{(p.nickname || p.full_name || '?')[0]}</span>
+      <span className="avatar" aria-hidden>{initial(p.nickname, p.full_name)}</span>
       <div style={{ flex: 1 }}>
         <b>{p.full_name || '—'}</b> {p.role === 'founder' && <span className="tag red">fondatrice</span>}
         <div className="small muted">{p.email}{p.phone ? ` · ${p.phone}` : ''}{p.bike_model ? ` · ${p.bike_model}` : ''}</div>

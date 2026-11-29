@@ -51,3 +51,12 @@ describe('archivio per anno', () => {
     expect(s.byMonth[0]).toEqual({ rides: 0, aperilitas: 1 });
   });
 });
+
+import { initial } from '@/lib/names';
+describe('avatar initial', () => {
+  it('skips emoji in nicknames', () => {
+    expect(initial('🚛 Novella', 'Novella')).toBe('N');
+    expect(initial('😶', 'susanna')).toBe('S');
+    expect(initial('', '')).toBe('?');
+  });
+});
